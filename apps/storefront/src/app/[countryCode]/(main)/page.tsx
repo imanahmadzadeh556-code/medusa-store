@@ -26,7 +26,7 @@ export async function generateMetadata(props: {
       languages: {
         ...Object.fromEntries(
           listCountryCodes(regions).map((code) => [
-            `en-${code.toUpperCase()}`,
+            `fa-${code.toUpperCase()}`,
             `${origin}/${code}`,
           ])
         ),

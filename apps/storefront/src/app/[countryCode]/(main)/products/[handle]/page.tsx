@@ -49,7 +49,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
       canonical: productUrl,
       languages: Object.fromEntries(
         listCountryCodes(regions).map((code) => [
-          `en-${code.toUpperCase()}`,
+          `fa-${code.toUpperCase()}`,
           `${origin}/${code}${path}`,
         ])
       ),

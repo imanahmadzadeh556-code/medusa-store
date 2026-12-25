@@ -11,6 +11,7 @@ import {
   toJsonLd,
 } from "@lib/util/product-structured-data"
 import { getSiteOrigin, listCountryCodes, STORE_NAME } from "@lib/util/site"
+import { decodeRouteParam } from "@lib/util/decode-param"
 
 type Props = {
   params: Promise<{ countryCode: string; handle: string }>
@@ -21,7 +22,7 @@ export const revalidate = 60
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const params = await props.params
-  const { handle } = params
+  const handle = decodeRouteParam(params.handle)
   const region = await getRegion(params.countryCode)
 
   if (!region) {
@@ -113,7 +114,7 @@ export default async function ProductPage(props: Props) {
 
   const pricedProduct = await listProducts({
     countryCode: params.countryCode,
-    queryParams: { handle: params.handle },
+    queryParams: { handle: decodeRouteParam(params.handle) },
   }).then(({ response }) => response.products[0])
 
   if (!pricedProduct) {

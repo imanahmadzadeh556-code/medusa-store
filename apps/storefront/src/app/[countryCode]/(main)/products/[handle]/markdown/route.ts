@@ -2,6 +2,7 @@ import { listProducts } from "@lib/data/products"
 import { getRegion } from "@lib/data/regions"
 import { renderProductMarkdown } from "@lib/util/product-markdown"
 import { getRequestOrigin } from "@lib/util/site"
+import { decodeRouteParam } from "@lib/util/decode-param"
 
 const HEADERS = {
   "Content-Type": "text/markdown; charset=utf-8",
@@ -17,13 +18,19 @@ export async function GET(
   const { countryCode, handle } = await params
   const region = await getRegion(countryCode)
   const product = region
-    ? await listProducts({ countryCode, queryParams: { handle } })
+    ? await listProducts({
+        countryCode,
+        queryParams: { handle: decodeRouteParam(handle) },
+      })
         .then(({ response }) => response.products[0])
         .catch(() => undefined)
     : undefined
 
   if (!region || !product) {
-    return new Response("# Product not found\n", { status: 404, headers: HEADERS })
+    return new Response("# Product not found\n", {
+      status: 404,
+      headers: HEADERS,
+    })
   }
 
   return new Response(

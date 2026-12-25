@@ -44,12 +44,21 @@ const HitPrice = ({ hit, currencyCode }: HitPriceProps) => {
         </Text>
       )}
       <Text
+        dir={isRange ? "ltr" : undefined}
         className={clx("text-ui-fg-muted", {
           "text-ui-tag-red-text": on_sale,
         })}
         data-testid="price"
       >
-        {isRange ? `${format(min_price)} - ${format(max)}` : format(min_price)}
+        {isRange ? (
+          <>
+            <span dir="rtl">{format(min_price)}</span>
+            <span dir="ltr"> - </span>
+            <span dir="rtl">{format(max)}</span>
+          </>
+        ) : (
+          format(min_price)
+        )}
       </Text>
     </div>
   )

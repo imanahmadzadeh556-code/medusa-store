@@ -22,18 +22,11 @@ export const convertToLocale = ({
   // IRT is the store's internal currency code, but customers should see
   // the familiar Persian Toman label instead of the ISO code.
   if (currency_code.toUpperCase() === "IRT") {
-    const currencyOptions = new Intl.NumberFormat(locale, {
-      style: "currency",
-      currency: currency_code,
-      minimumFractionDigits,
-      maximumFractionDigits,
-    }).resolvedOptions()
-
     return (
       new Intl.NumberFormat(locale, {
         style: "decimal",
-        minimumFractionDigits: currencyOptions.minimumFractionDigits,
-        maximumFractionDigits: currencyOptions.maximumFractionDigits,
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 0,
       }).format(amount) + " تومان"
     )
   }

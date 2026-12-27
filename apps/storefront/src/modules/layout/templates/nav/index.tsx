@@ -1,5 +1,5 @@
 import { Suspense } from "react"
-import { User, ShoppingBag, Spinner } from "@medusajs/icons"
+import { User, ShoppingBag } from "@medusajs/icons"
 import { listLocales } from "@lib/data/locales"
 import { getLocale } from "@lib/data/locale-actions"
 import { listRegions } from "@lib/data/regions"
@@ -54,11 +54,10 @@ export default async function Nav() {
             <Suspense
               fallback={
                 <LocalizedClientLink
-                  className="hover:text-ui-fg-base w-8 justify-end flex items-center gap-x-0.5"
+                  className="hover:text-ui-fg-base flex gap-2"
                   href="/cart"
                   data-testid="nav-cart-link"
                 >
-                  <Spinner className="animate-spin size-3.5" />
                   <ShoppingBag />
                 </LocalizedClientLink>
               }

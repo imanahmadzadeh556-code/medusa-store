@@ -59,6 +59,7 @@ module.exports = {
       },
       fontFamily: {
         sans: [
+          "var(--font-vazirmatn)",
           "Inter",
           "-apple-system",
           "BlinkMacSystemFont",

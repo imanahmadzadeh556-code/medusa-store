@@ -54,11 +54,13 @@ export default async function Nav() {
             <Suspense
               fallback={
                 <LocalizedClientLink
-                  className="hover:text-ui-fg-base flex gap-2"
+                  className="hover:text-ui-fg-base"
                   href="/cart"
                   data-testid="nav-cart-link"
                 >
-                  <ShoppingBag />
+                  <span className="relative flex h-5 w-5 items-center justify-center">
+                    <ShoppingBag aria-hidden />
+                  </span>
                 </LocalizedClientLink>
               }
             >

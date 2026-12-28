@@ -1,6 +1,7 @@
 "use client"
 
 import clsx from "clsx"
+import { toPersianNumber } from "@lib/util/to-persian-number"
 import { useRefinementList } from "react-instantsearch"
 
 type RefinementGroupProps = {
@@ -21,9 +22,7 @@ const RefinementGroup = ({ attribute, title }: RefinementGroupProps) => {
 
   return (
     <div className="flex flex-col gap-y-3">
-      <span className="txt-compact-small-plus text-ui-fg-subtle">
-        {title}
-      </span>
+      <span className="txt-compact-small-plus text-ui-fg-subtle">{title}</span>
       <ul className="flex flex-col gap-y-2 pr-6">
         {items.map((item) => (
           <li key={item.value}>
@@ -44,7 +43,7 @@ const RefinementGroup = ({ attribute, title }: RefinementGroupProps) => {
                 {item.label}
               </span>
               <span className="text-small-regular shrink-0 text-ui-fg-muted">
-                ({item.count})
+                ({toPersianNumber(item.count)})
               </span>
             </label>
           </li>

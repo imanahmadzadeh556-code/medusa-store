@@ -5,7 +5,7 @@
 .h1-core,
 .h2-core,
 .h3-core {
-  font-family: var(--font-vazirmatn), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-vazirmatn), ui-sans-serif, system-ui, sans-serif !important;
 }
 
 @import "tailwindcss/utilities";

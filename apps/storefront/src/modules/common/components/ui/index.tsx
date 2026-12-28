@@ -312,7 +312,7 @@ const TableHead = forwardRef<HTMLTableCellElement, TableHeadProps>(
       <th
         ref={ref}
         className={clsx(
-          "h-12 px-4 text-left align-middle font-medium text-gray-500 [&:has([role=checkbox])]:pr-0",
+          "h-12 px-4 text-start align-middle font-medium text-gray-500 [&:has([role=checkbox])]:pr-0",
           className
         )}
         {...props}

@@ -9,6 +9,7 @@ import {
   CATEGORY_ATTRIBUTE,
   LABELS_ATTRIBUTE,
   OPTION_VALUES_ATTRIBUTE,
+  formatOptionTitle,
 } from "./attributes"
 
 type Refinement = ReturnType<
@@ -28,9 +29,9 @@ function refinementLabel(refinement: Refinement, currencyCode: string) {
 
     return separator < 1
       ? label
-      : `${String(value).slice(0, separator)}: ${String(value).slice(
-          separator + 1
-        )}`
+      : `${formatOptionTitle(
+          String(value).slice(0, separator)
+        )}: ${String(value).slice(separator + 1)}`
   }
 
   if (attribute === priceAttribute("on_sale", currencyCode)) {
@@ -45,12 +46,12 @@ function refinementLabel(refinement: Refinement, currencyCode: string) {
     })
 
     return operator === "<=" || operator === "<"
-      ? `Up to ${amount}`
-      : `From ${amount}`
+      ? `تا ${amount}`
+      : `از ${amount}`
   }
 
   if (attribute === CATEGORY_ATTRIBUTE) {
-    return `Category: ${label}`
+    return `دسته‌بندی: ${label}`
   }
 
   if (attribute === LABELS_ATTRIBUTE) {
@@ -79,7 +80,7 @@ const CurrentRefinements = ({ currencyCode }: { currencyCode: string }) => {
     <div className="flex flex-col gap-y-3" data-testid="current-refinements">
       <div className="flex items-center justify-between gap-x-2 pr-6">
         <span className="txt-compact-small-plus text-ui-fg-subtle">
-          Applied filters
+          فیلترهای اعمال‌شده
         </span>
         {canClearAll && (
           <button
@@ -87,7 +88,7 @@ const CurrentRefinements = ({ currencyCode }: { currencyCode: string }) => {
             className="txt-compact-small-plus text-ui-fg-interactive hover:text-ui-fg-interactive-hover"
             data-testid="clear-refinements"
           >
-            Clear all
+            پاک کردن همه
           </button>
         )}
       </div>

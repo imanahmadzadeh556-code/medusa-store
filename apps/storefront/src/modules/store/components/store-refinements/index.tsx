@@ -20,7 +20,7 @@ const SortProducts = ({ currencyCode }: { currencyCode: string }) => {
 
   return (
     <FilterRadioGroup
-      title="Sort by"
+      title="مرتب سازی"
       items={items}
       value={currentRefinement}
       handleChange={refine}
@@ -37,7 +37,7 @@ const StoreRefinements = ({ currencyCode }: { currencyCode: string }) => {
       <OptionRefinements />
       <PriceRange currencyCode={currencyCode} />
       <OnSaleToggle currencyCode={currencyCode} />
-      <RefinementGroup attribute={CATEGORY_ATTRIBUTE} title="Category" />
+      <RefinementGroup attribute={CATEGORY_ATTRIBUTE} title="دسته‌بندی" />
       <RefinementGroup attribute={LABELS_ATTRIBUTE} title="Labels" />
     </div>
   )

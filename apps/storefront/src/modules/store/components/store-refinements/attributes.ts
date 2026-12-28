@@ -5,24 +5,32 @@ export const CATEGORY_ATTRIBUTE = "category"
 // The index calls the product's tags "labels".
 export const LABELS_ATTRIBUTE = "labels"
 
+const OPTION_TITLE_LABELS: Record<string, string> = {
+  color: "رنگ",
+  colour: "رنگ",
+  size: "اندازه",
+}
+
+export function formatOptionTitle(title: string) {
+  return OPTION_TITLE_LABELS[title.trim().toLowerCase()] ?? title
+}
+
 export const getSortOptions = (currencyCode: string) => {
   const minPrice = priceAttribute("min_price", currencyCode)
 
   return [
-    { value: PRODUCT_INDEX_NAME, label: "Relevance" },
+    { value: PRODUCT_INDEX_NAME, label: "مرتبط‌ترین" },
     {
       value: `${PRODUCT_INDEX_NAME}/sort/created_at:desc`,
-      label: "Latest Arrivals",
+      label: "جدیدترین‌ها",
     },
     {
       value: `${PRODUCT_INDEX_NAME}/sort/${minPrice}:asc`,
-      label: "Price: Low -> High",
+      label: "قیمت: کم به زیاد",
     },
     {
       value: `${PRODUCT_INDEX_NAME}/sort/${minPrice}:desc`,
-      label: "Price: High -> Low",
-    },
-    { value: `${PRODUCT_INDEX_NAME}/sort/title:asc`, label: "Title: A -> Z" },
-    { value: `${PRODUCT_INDEX_NAME}/sort/title:desc`, label: "Title: Z -> A" },
+      label: "قیمت: زیاد به کم",
+    }
   ]
 }

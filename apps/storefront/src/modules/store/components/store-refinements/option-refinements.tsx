@@ -6,7 +6,8 @@ import clsx from "clsx"
 import { useState } from "react"
 import { useRefinementList } from "react-instantsearch"
 
-import { OPTION_VALUES_ATTRIBUTE } from "./attributes"
+import { toPersianNumber } from "@lib/util/to-persian-number"
+import { OPTION_VALUES_ATTRIBUTE, formatOptionTitle } from "./attributes"
 
 const FACET_LIMIT = 200
 
@@ -97,10 +98,10 @@ const OptionRefinements = () => {
               <Accordion.Trigger className="flex w-full items-center justify-between py-3 text-left">
                 <div className="flex items-center gap-2">
                   <span className="txt-compact-small-plus text-ui-fg-base">
-                    {group.title}
+                    {formatOptionTitle(group.title)}
                   </span>
                   <span className="txt-compact-small-plus text-ui-fg-muted">
-                    ({selectedCount})
+                    ({toPersianNumber(selectedCount)})
                   </span>
                 </div>
                 <span
@@ -132,7 +133,9 @@ const OptionRefinements = () => {
                     data-testid="option-refinement"
                   >
                     {value.label}
-                    <span className="text-ui-fg-muted">({value.count})</span>
+                    <span className="text-ui-fg-muted">
+                      ({toPersianNumber(value.count)})
+                    </span>
                   </button>
                 ))}
               </div>

@@ -186,7 +186,7 @@ export default function ProductActions({
               className="text-small-regular text-ui-fg-subtle"
               data-testid="product-availability"
             >
-              {inStock ? "In stock" : "Out of stock"}
+              {inStock ? "موجود" : "ناموجود"}
             </p>
           )}
 
@@ -205,10 +205,10 @@ export default function ProductActions({
             data-testid="add-product-button"
           >
             {!selectedVariant
-              ? "Select variant"
+              ? "یک گزینه را انتخاب کنید"
               : !inStock || !isValidVariant
-              ? "Out of stock"
-              : "Add to cart"}
+              ? "ناموجود"
+              : "افزودن به سبد خرید"}
           </Button>
         </form>
         <MobileActions

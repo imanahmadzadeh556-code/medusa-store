@@ -1,5 +1,6 @@
-import { EllipseMiniSolid } from "@medusajs/icons"
+import { EllipseMiniSolid, DescendingSorting } from "@medusajs/icons"
 import { Label, RadioGroup, Text, clx } from "@modules/common/components/ui"
+
 type FilterRadioGroupProps = {
   title: string
   items: {
@@ -20,16 +21,19 @@ const FilterRadioGroup = ({
 }: FilterRadioGroupProps) => {
   return (
     <div className="flex gap-x-3 flex-col gap-y-3">
-      <Text className="txt-compact-small-plus text-ui-fg-muted">{title}</Text>
+      <div className="flex items-center gap-x-2">
+        <DescendingSorting />
+        <Text className="text-base txt-compact-small-plus">{title}</Text>
+      </div>
       <RadioGroup data-testid={dataTestId}>
         {items?.map((i) => (
           <div
             key={i.value}
             className={clx("flex items-center", {
-              "ml-[-23px]": i.value === value,
+              "mr-[-23px]": i.value === value,
             })}
           >
-            {i.value === value && <EllipseMiniSolid className="mr-2" />}
+            {i.value === value && <EllipseMiniSolid className="ml-2" />}
             <RadioGroup.Item
               checked={i.value === value}
               onChange={() => handleChange(i.value)}

@@ -19,6 +19,7 @@ import Thumbnail from "@modules/products/components/thumbnail"
 import { usePathname } from "next/navigation"
 import { Fragment, useEffect, useRef, useState } from "react"
 import { ShoppingBag } from "@medusajs/icons"
+import { toPersianNumber } from "@lib/util/to-persian-number"
 const countItems = (cart?: HttpTypes.StoreCart | null) =>
   cart?.items?.reduce((acc, item) => acc + item.quantity, 0) || 0
 
@@ -114,8 +115,17 @@ const CartDropdown = ({
             href="/cart"
             data-testid="nav-cart-link"
           >
-            <ShoppingBag />
-            {totalItems}
+            <span className="relative flex h-5 w-5 items-center justify-center">
+              <ShoppingBag aria-hidden />
+              {totalItems > 0 && (
+                <span
+                  dir="ltr"
+                  className="absolute -top-2.5 start-4 whitespace-nowrap  font-semibold tabular-nums"
+                >
+                  {toPersianNumber(totalItems)}
+                </span>
+              )}
+            </span>
           </LocalizedClientLink>
         </PopoverButton>
         <Transition
@@ -130,11 +140,11 @@ const CartDropdown = ({
         >
           <PopoverPanel
             static
-            className="hidden small:block absolute top-[calc(100%+1px)] right-0 bg-white border-x border-b border-gray-200 w-[420px] text-ui-fg-base"
+            className="hidden small:block absolute top-[calc(100%+1px)] left-0 bg-white border-x border-b border-gray-200 w-[420px] text-ui-fg-base"
             data-testid="nav-cart-dropdown"
           >
             <div className="p-4 flex items-center justify-center">
-              <h3 className="text-large-semi">Cart</h3>
+              <h3 className="text-large-semi">سبد خرید</h3>
             </div>
             {cartState && cartState.items?.length ? (
               <>
@@ -164,7 +174,7 @@ const CartDropdown = ({
                         <div className="flex flex-col justify-between flex-1">
                           <div className="flex flex-col flex-1">
                             <div className="flex items-start justify-between">
-                              <div className="flex flex-col overflow-ellipsis whitespace-nowrap mr-4 w-[180px]">
+                              <div className="flex flex-col overflow-ellipsis whitespace-nowrap ml-4 w-[180px]">
                                 <h3 className="text-base-regular overflow-hidden text-ellipsis">
                                   <LocalizedClientLink
                                     href={`/products/${item.product_handle}`}
@@ -182,7 +192,7 @@ const CartDropdown = ({
                                   data-testid="cart-item-quantity"
                                   data-value={item.quantity}
                                 >
-                                  Quantity: {item.quantity}
+                                  تعداد: {toPersianNumber(item.quantity)}
                                 </span>
                               </div>
                               <div className="flex justify-end">
@@ -199,7 +209,7 @@ const CartDropdown = ({
                             className="mt-1"
                             data-testid="cart-item-remove-button"
                           >
-                            Remove
+                            حذف
                           </DeleteButton>
                         </div>
                       </div>
@@ -208,8 +218,7 @@ const CartDropdown = ({
                 <div className="p-4 flex flex-col gap-y-4 text-small-regular">
                   <div className="flex items-center justify-between">
                     <span className="text-ui-fg-base font-semibold">
-                      Subtotal{" "}
-                      <span className="font-normal">(excl. taxes)</span>
+                      مجموع سبد خرید
                     </span>
                     <span
                       className="text-large-semi"
@@ -228,7 +237,7 @@ const CartDropdown = ({
                       size="large"
                       data-testid="go-to-cart-button"
                     >
-                      Go to cart
+                      برو به سبد خرید
                     </Button>
                   </LocalizedClientLink>
                 </div>

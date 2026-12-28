@@ -3,6 +3,7 @@
 import { useToggleRefinement } from "react-instantsearch"
 
 import { priceAttribute } from "@lib/search-client"
+import { toPersianNumber } from "@lib/util/to-persian-number"
 
 /**
  * Narrows to products whose calculated price is below their original in the
@@ -33,7 +34,7 @@ const OnSaleToggle = ({ currencyCode }: { currencyCode: string }) => {
       </span>
       {typeof value.count === "number" && (
         <span className="text-small-regular text-ui-fg-muted">
-          ({value.count})
+          ({toPersianNumber(value.count)})
         </span>
       )}
     </label>

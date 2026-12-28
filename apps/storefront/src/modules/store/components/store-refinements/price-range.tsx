@@ -54,9 +54,9 @@ const PriceRange = ({ currencyCode }: { currencyCode: string }) => {
 
   return (
     <div className="flex flex-col gap-y-4">
-      <span className="txt-compact-small-plus text-ui-fg-subtle">Price</span>
+      <span className="txt-compact-small-plus text-ui-fg-subtle">قیمت</span>
 
-      <div className="flex flex-col gap-y-3 pr-6">
+      <div dir="ltr" className="flex flex-col gap-y-3 pr-6">
         <Slider.Root
           className="relative flex h-5 w-full touch-none select-none items-center"
           value={value}
@@ -68,7 +68,7 @@ const PriceRange = ({ currencyCode }: { currencyCode: string }) => {
           // Only refine when the thumb is released, so dragging doesn't fire a
           // search per pixel.
           onValueCommit={(committed) => refine([committed[0], committed[1]])}
-          aria-label="Price range"
+          aria-label="محدوده قیمت"
           data-testid="price-range"
         >
           <Slider.Track className="relative h-0.5 w-full grow rounded-full bg-ui-border-base">
@@ -78,7 +78,7 @@ const PriceRange = ({ currencyCode }: { currencyCode: string }) => {
             <Slider.Thumb
               key={index}
               className="block h-4 w-4 rounded-full border border-ui-border-interactive bg-ui-bg-base shadow-elevation-card-rest outline-none focus-visible:ring-2 focus-visible:ring-ui-fg-interactive"
-              aria-label={index === 0 ? "Minimum price" : "Maximum price"}
+              aria-label={index === 0 ? "حداقل قیمت" : "حداکثر قیمت"}
             />
           ))}
         </Slider.Root>

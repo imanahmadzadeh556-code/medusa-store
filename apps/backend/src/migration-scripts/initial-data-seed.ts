@@ -294,18 +294,18 @@ export default async function initial_data_seed({
     input: {
       product_options: [
         {
-          title: "Size",
+          title: "اندازه",
           values: ["S", "M", "L", "XL"],
         },
         {
-          title: "Color",
-          values: ["Black", "White"],
+          title: "رنگ",
+          values: ["مشکی", "سفید"],
         },
       ],
     },
   });
-  const sizeOption = productOptionsResult.find((o) => o.title === "Size")!;
-  const colorOption = productOptionsResult.find((o) => o.title === "Color")!;
+  const sizeOption = productOptionsResult.find((o) => o.title === "اندازه")!;
+  const colorOption = productOptionsResult.find((o) => o.title === "رنگ")!;
 
   await createProductsWorkflow(container).run({
     input: {

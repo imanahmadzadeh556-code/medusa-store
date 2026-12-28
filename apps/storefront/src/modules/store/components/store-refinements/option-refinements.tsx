@@ -58,6 +58,7 @@ const OptionRefinements = () => {
     sortBy: ["name:asc"],
     operator: "and",
   })
+
   const [closedGroups, setClosedGroups] = useState<string[]>([])
 
   const groups = groupItems(items)

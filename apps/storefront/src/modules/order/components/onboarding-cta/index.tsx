@@ -11,14 +11,14 @@ const OnboardingCta = ({ orderId }: { orderId: string }) => {
           Your test order was successfully created! 🎉
         </Text>
         <Text className="text-ui-fg-subtle text-small-regular">
-          You can now complete setting up your store in the admin.
+          اکنون می‌توانید راه‌اندازی فروشگاه را در پنل مدیریت تکمیل کنید.
         </Text>
         <Button
           className="w-fit"
           size="large"
           onClick={() => resetOnboardingState(orderId)}
         >
-          Complete setup in admin
+          تکمیل راه‌اندازی در پنل مدیریت
         </Button>
       </div>
     </Container>

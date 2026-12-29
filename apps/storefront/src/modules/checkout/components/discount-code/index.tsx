@@ -73,7 +73,7 @@ const DiscountCode: React.FC<DiscountCodeProps> = ({ cart }) => {
               کد تخفیف دارید؟
             </button>
 
-            {/* <Tooltip content="You can add multiple promotion codes">
+            {/* <Tooltip content="می‌توانید چند کد تخفیف وارد کنید">
               <InformationCircleSolid color="var(--fg-muted)" />
             </Tooltip> */}
           </Label>
@@ -144,7 +144,7 @@ const DiscountCode: React.FC<DiscountCodeProps> = ({ cart }) => {
                           )}
                         )
                         {/* {promotion.is_automatic && (
-                          <Tooltip content="This promotion is automatically applied">
+                          <Tooltip content="این کد تخفیف به‌صورت خودکار اعمال شده است">
                             <InformationCircleSolid className="inline text-zinc-400" />
                           </Tooltip>
                         )} */}

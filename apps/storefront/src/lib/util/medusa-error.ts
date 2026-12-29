@@ -26,8 +26,8 @@ export default function medusaError(error: unknown): never {
 
     throw new Error(message.charAt(0).toUpperCase() + message.slice(1) + ".")
   } else if (err.request) {
-    throw new Error("No response received: " + String(err.request))
+    throw new Error("پاسخی از سرور دریافت نشد: " + String(err.request))
   } else {
-    throw new Error("Error setting up the request: " + err.message)
+    throw new Error("خطا در آماده‌سازی درخواست: " + err.message)
   }
 }

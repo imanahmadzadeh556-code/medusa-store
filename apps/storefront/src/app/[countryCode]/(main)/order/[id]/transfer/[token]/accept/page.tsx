@@ -18,20 +18,20 @@ export default async function TransferPage({
         {success && (
           <>
             <Heading level="h1" className="text-xl text-zinc-900">
-              Order transfered!
+              انتقال سفارش انجام شد!
             </Heading>
             <Text className="text-zinc-600">
-              Order {id} has been successfully transfered to the new owner.
+              سفارش {id} با موفقیت به مالک جدید منتقل شد.
             </Text>
           </>
         )}
         {!success && (
           <>
             <Text className="text-zinc-600">
-              There was an error accepting the transfer. Please try again.
+              هنگام پذیرش انتقال خطایی رخ داد. لطفاً دوباره تلاش کنید.
             </Text>
             {error && (
-              <Text className="text-red-500">Error message: {error}</Text>
+              <Text className="text-red-500">شرح خطا: {error}</Text>
             )}
           </>
         )}

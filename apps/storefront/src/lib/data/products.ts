@@ -30,7 +30,7 @@ export const listProducts = async ({
   queryParams?: ProductListQueryParams
 }> => {
   if (!countryCode && !regionId) {
-    throw new Error("Country code or region ID is required")
+    throw new Error("کد کشور یا شناسه منطقه الزامی است")
   }
 
   const limit = queryParams?.limit || 12

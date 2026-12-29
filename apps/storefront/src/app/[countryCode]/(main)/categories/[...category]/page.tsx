@@ -26,7 +26,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 
     const title = productCategory.name
 
-    const description = productCategory.description ?? `${title} category.`
+    const description = productCategory.description ?? `دسته‌بندی محصولات ${title}`
 
     return {
       title,

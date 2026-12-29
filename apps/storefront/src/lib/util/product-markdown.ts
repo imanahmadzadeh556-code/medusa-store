@@ -38,13 +38,13 @@ export const renderProductMarkdown = ({
   const variants = getPricedVariants(product)
   const variantRows = variants.map((variant) => {
     const options = (variant.options ?? [])
-      .map((value) => `${optionTitles.get(value.option_id ?? "") ?? "Option"}: ${value.value}`)
+      .map((value) => `${optionTitles.get(value.option_id ?? "") ?? "گزینه"}: ${value.value}`)
       .join(", ")
     const price = convertToLocale({
       amount: variant.calculated_price!.calculated_amount!,
       currency_code: currency,
     })
-    const stock = isVariantInStock(variant) ? "In stock" : "Out of stock"
+    const stock = isVariantInStock(variant) ? "موجود" : "ناموجود"
     return `| ${options || variant.title} | ${variant.sku ?? ""} | ${price} | ${stock} | \`${variant.id}\` |`
   })
 
@@ -53,7 +53,7 @@ export const renderProductMarkdown = ({
 ${product.description ?? ""}
 
 - URL: ${productUrl}
-- Availability: ${variants.some(isVariantInStock) ? "In stock" : "Out of stock"}${policyLines}
+- وضعیت موجودی: ${variants.some(isVariantInStock) ? "موجود" : "ناموجود"}${policyLines}
 
 ## Variants
 

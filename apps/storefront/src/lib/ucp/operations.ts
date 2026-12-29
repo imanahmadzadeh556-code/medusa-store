@@ -374,10 +374,10 @@ const toUcpCheckoutBody = async (request: Request, cart: HttpTypes.StoreCart) =>
   const address = cart.shipping_address
 
   const missing = [
-    !cart.email && { path: "$.buyer.email", content: "Buyer email is required" },
+    !cart.email && { path: "$.buyer.email", content: "وارد کردن ایمیل خریدار الزامی است" },
     !address?.address_1 && {
       path: "$.fulfillment.methods[0].destinations[0]",
-      content: "A shipping destination is required",
+      content: "وارد کردن آدرس ارسال الزامی است",
     },
   ].filter(Boolean) as { path: string; content: string }[]
 

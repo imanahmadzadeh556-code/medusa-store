@@ -5,8 +5,8 @@ import { getRegion } from "@lib/data/regions"
 import StoreTemplate from "@modules/store/templates"
 
 export const metadata: Metadata = {
-  title: "Store",
-  description: "Explore all of our products.",
+  title: "فروشگاه",
+  description: "همه محصولات ما را ببینید.",
 }
 
 export default async function StorePage(props: {

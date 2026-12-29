@@ -32,7 +32,7 @@ const Review = ({ cart }: { cart: HttpTypes.StoreCart }) => {
             }
           )}
         >
-          Review
+          بازبینی سفارش
         </Heading>
       </div>
       {isOpen && previousStepsCompleted && (
@@ -40,10 +40,9 @@ const Review = ({ cart }: { cart: HttpTypes.StoreCart }) => {
           <div className="flex items-start gap-x-1 w-full mb-6">
             <div className="w-full">
               <Text className="txt-medium-plus text-ui-fg-base mb-1">
-                By clicking the Place Order button, you confirm that you have
-                read, understand and accept our Terms of Use, Terms of Sale and
-                Returns Policy and acknowledge that you have read Medusa
-                Store&apos;s Privacy Policy.
+                با انتخاب دکمهٔ ثبت سفارش، تأیید می‌کنید که شرایط استفاده، شرایط
+                فروش و قوانین مرجوعی را خوانده‌اید، درک کرده‌اید و می‌پذیرید؛
+                همچنین تأیید می‌کنید که حریم خصوصی فروشگاه مدوسا را خوانده‌اید.
               </Text>
             </div>
           </div>

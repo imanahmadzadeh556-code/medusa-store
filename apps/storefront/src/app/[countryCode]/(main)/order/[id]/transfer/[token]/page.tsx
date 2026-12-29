@@ -14,21 +14,20 @@ export default async function TransferPage({
       <TransferImage />
       <div className="flex flex-col gap-y-6">
         <Heading level="h1" className="text-xl text-zinc-900">
-          Transfer request for order {id}
+          درخواست انتقال سفارش {id}
         </Heading>
         <Text className="text-zinc-600">
-          You&#39;ve received a request to transfer ownership of your order ({id}).
-          If you agree to this request, you can approve the transfer by clicking
-          the button below.
+          درخواستی برای انتقال مالکیت سفارش شما ({id}) دریافت کرده‌اید.
+          اگر با این درخواست موافقید، با انتخاب دکمهٔ زیر انتقال را تأیید کنید.
         </Text>
         <div className="w-full h-px bg-zinc-200" />
         <Text className="text-zinc-600">
-          If you accept, the new owner will take over all responsibilities and
-          permissions associated with this order.
+          در صورت پذیرش، مالک جدید مسئولیت‌ها و دسترسی‌های مربوط به این سفارش را
+          بر عهده می‌گیرد.
         </Text>
         <Text className="text-zinc-600">
-          If you do not recognize this request or wish to retain ownership, no
-          further action is required.
+          اگر این درخواست را نمی‌شناسید یا می‌خواهید مالک سفارش بمانید، نیازی به
+          انجام کاری نیست.
         </Text>
         <div className="w-full h-px bg-zinc-200" />
         <TransferActions id={id} token={token} />

@@ -1,7 +1,7 @@
 import type { StripeError } from "@stripe/stripe-js"
 
 const GENERIC_PAYMENT_ERROR =
-  "We couldn't process your payment. Please try again or use a different payment method."
+  "پرداخت انجام نشد. لطفاً دوباره تلاش کنید یا روش پرداخت دیگری را انتخاب کنید."
 
 // Only card and validation errors are meant for customers, others describe our setup, so they're logged instead.
 export const getPaymentErrorMessage = (error?: Partial<StripeError> | null) => {

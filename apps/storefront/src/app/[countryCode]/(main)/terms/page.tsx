@@ -7,22 +7,22 @@ export const dynamic = "force-static"
 export const revalidate = 60
 
 export const metadata: Metadata = {
-  title: "Terms of service",
-  description: `Terms that apply to purchases from ${STORE_NAME}.`,
+  title: "شرایط استفاده",
+  description: `شرایط خرید از ${STORE_NAME}.`,
 }
 
 export default function TermsPage() {
   return (
-    <PolicyPage title="Terms of service">
+    <PolicyPage title="شرایط استفاده">
       <PlaceholderNotice />
       <p>
-        By placing an order with {STORE_NAME} you agree to these terms. Prices,
-        product availability and shipping options are shown on the product
-        pages and at checkout, and may change without notice.
+        با ثبت سفارش در {STORE_NAME}، این شرایط را می‌پذیرید. قیمت‌ها، موجودی
+        کالاها و روش‌های ارسال در صفحه محصول و هنگام تسویه‌حساب نمایش داده
+        می‌شوند و ممکن است بدون اطلاع قبلی تغییر کنند.
       </p>
       <p>
-        Orders are confirmed by email once payment is received. Returns and
-        refunds are handled according to our return policy.
+        پس از دریافت پرداخت، سفارش از طریق ایمیل تأیید می‌شود. مرجوعی کالا و
+        بازگشت پول طبق قوانین مرجوعی انجام می‌شود.
       </p>
     </PolicyPage>
   )

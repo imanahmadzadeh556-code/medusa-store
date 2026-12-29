@@ -6,7 +6,7 @@ export async function GET(req: NextRequest) {
   const tags = searchParams.get("tags") as string
 
   if (!tags) {
-    return NextResponse.json({ error: "No tags provided" }, { status: 400 })
+    return NextResponse.json({ error: "برچسبی ارسال نشده است" }, { status: 400 })
   }
 
   const tagsArray = tags.split(",")
@@ -21,5 +21,5 @@ export async function GET(req: NextRequest) {
     })
   )
 
-  return NextResponse.json({ message: "Revalidated" }, { status: 200 })
+  return NextResponse.json({ message: "به‌روزرسانی شد" }, { status: 200 })
 }

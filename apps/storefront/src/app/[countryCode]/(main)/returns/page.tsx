@@ -7,8 +7,8 @@ export const dynamic = "force-static"
 export const revalidate = 60
 
 export const metadata: Metadata = {
-  title: "Return policy",
-  description: "How to return items and get a refund.",
+  title: "قوانین مرجوعی",
+  description: "نحوه مرجوع کردن کالا و بازگشت پول.",
 }
 
 export default async function ReturnsPage(props: {
@@ -18,17 +18,17 @@ export default async function ReturnsPage(props: {
   const { current } = await getStorePolicies(countryCode)
 
   return (
-    <PolicyPage title="Return policy">
+    <PolicyPage title="قوانین مرجوعی">
       {current ? (
         <>
           <p>
-            You can return items within {current.returnWindowDays} days of
-            delivery. Items are returned by mail.
+            تا {current.returnWindowDays} روز پس از تحویل می‌توانید کالا را
+            مرجوع کنید. کالاهای مرجوعی با پست فرستاده می‌شوند.
           </p>
           <p>
             {current.freeReturns
-              ? "Return shipping is free."
-              : "Return shipping costs are paid by the customer."}
+              ? "هزینه ارسال کالای مرجوعی رایگان است."
+              : "هزینه ارسال کالای مرجوعی بر عهده مشتری است."}
           </p>
         </>
       ) : (

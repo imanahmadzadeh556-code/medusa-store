@@ -42,13 +42,13 @@ export async function GET(
 ) {
   const items = parseItems((await params).items)
   if (!items) {
-    return textResponse("Malformed permalink. Use /buy/{variant_id}:{quantity},...", 400)
+    return textResponse("پیوند خرید معتبر نیست. از قالب /buy/{variant_id}:{quantity},... استفاده کنید.", 400)
   }
 
   const country = new URL(request.url).searchParams.get("context/address_country")
   const resolved = await resolveRegion(country ?? undefined)
   if (!resolved) {
-    return textResponse("This store does not ship to the requested country", 400)
+    return textResponse("این فروشگاه به کشور انتخاب‌شده ارسال ندارد", 400)
   }
 
   const missing = await findMissingVariantIds(items.map((item) => item.variant_id))
@@ -60,7 +60,7 @@ export async function GET(
   try {
     cartId = await createCartWithItems(resolved.region.id, items)
   } catch {
-    return textResponse("One or more items in this link can't be purchased", 400)
+    return textResponse("خرید یک یا چند کالای این پیوند ممکن نیست", 400)
   }
 
   await activateCart(cartId)

@@ -69,7 +69,7 @@ const StoreHits = ({ hitsPerPage, currencyCode }: StoreHitsProps) => {
           className="py-16 text-center text-ui-fg-subtle"
           data-testid="no-products"
         >
-          هیچ محصولی با این خصوصیات پیدا نشد
+          هیچ محصولی با این عبارت یافت نشد
         </Text>
       ) : (
         <ul

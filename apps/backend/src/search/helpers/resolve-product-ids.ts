@@ -101,23 +101,19 @@ export async function resolveProductIds(
       return relatedProductIds(
         query,
         "product_option",
-        ["product_id", "products.id"],
+        ["products.id"],
         ids,
-        (row) => [
-          row.product_id,
-          ...(row.products ?? []).map((product: any) => product?.id),
-        ],
+        (row) => [(row.products ?? []).map((product: any) => product?.id)],
         deleted,
       );
     case "product-option-value":
       return relatedProductIds(
         query,
         "product_option_value",
-        ["option.product_id", "option.products.id"],
+        ["option.products.id"],
         ids,
         (row) => [
-          row.option?.product_id,
-          ...(row.option?.products ?? []).map((product: any) => product?.id),
+          (row.option?.products ?? []).map((product: any) => product?.id),
         ],
         deleted,
       );

@@ -15,12 +15,13 @@ type MobileActionsProps = {
   product: HttpTypes.StoreProduct
   variant?: HttpTypes.StoreProductVariant
   options: Record<string, string | undefined>
-  updateOptions: (title: string, value: string) => void
+  updateOptions: (optionId: string, value: string) => void
   inStock?: boolean
   handleAddToCart: () => void
   isAdding?: boolean
   show: boolean
   optionsDisabled: boolean
+  disabledValuesByOption: Record<string, ReadonlySet<string>>
 }
 
 const MobileActions: React.FC<MobileActionsProps> = ({
@@ -33,6 +34,7 @@ const MobileActions: React.FC<MobileActionsProps> = ({
   isAdding,
   show,
   optionsDisabled,
+  disabledValuesByOption,
 }) => {
   const { state, open, close } = useToggleState()
 
@@ -114,7 +116,7 @@ const MobileActions: React.FC<MobileActionsProps> = ({
                   <div className="flex items-center justify-between w-full">
                     <span>
                       {variant
-                        ? Object.values(options).join(" / ")
+                        ? Object.values(options).filter(Boolean).join(" / ")
                         : "انتخاب گزینه‌ها"}
                     </span>
                     <ChevronDown />
@@ -191,6 +193,9 @@ const MobileActions: React.FC<MobileActionsProps> = ({
                                 title={option.title ?? ""}
                                 name={`mobile-options[${option.id}]`}
                                 disabled={optionsDisabled}
+                                disabledValues={
+                                  disabledValuesByOption[option.id]
+                                }
                               />
                             </div>
                           )

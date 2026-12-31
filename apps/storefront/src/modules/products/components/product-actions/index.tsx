@@ -8,12 +8,17 @@ import { HttpTypes } from "@medusajs/types"
 import { Button } from "@modules/common/components/ui"
 import Divider from "@modules/common/components/divider"
 import OptionSelect from "@modules/products/components/product-actions/option-select"
-import { isEqual } from "lodash"
-import { useParams, usePathname } from "next/navigation"
-import { FormEvent, useEffect, useMemo, useRef, useState } from "react"
+import { useParams } from "next/navigation"
+import {
+  SubmitEvent,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react"
 import ProductPrice from "../product-price"
 import MobileActions from "./mobile-actions"
-import { useRouter } from "next/navigation"
 
 type ProductActionsProps = {
   product: HttpTypes.StoreProduct
@@ -21,13 +26,55 @@ type ProductActionsProps = {
   disabled?: boolean
 }
 
+type NormalizedVariant = {
+  variant: HttpTypes.StoreProductVariant
+  options: Record<string, string>
+  inStock: boolean
+}
+
 const optionsAsKeymap = (
   variantOptions: HttpTypes.StoreProductVariant["options"]
-) => {
-  return variantOptions?.reduce((acc: Record<string, string>, varopt) => {
-    if (varopt.option_id) acc[varopt.option_id] = varopt.value
-    return acc
-  }, {})
+): Record<string, string> => {
+  return (
+    variantOptions?.reduce((acc: Record<string, string>, varopt) => {
+      if (varopt.option_id) acc[varopt.option_id] = varopt.value
+      return acc
+    }, {}) ?? {}
+  )
+}
+
+const areOptionsEqual = (
+  a: Record<string, string>,
+  b: Record<string, string | undefined>
+): boolean => {
+  let definedBCount = 0
+
+  for (const [key, value] of Object.entries(b)) {
+    if (value !== undefined) {
+      definedBCount++
+      if (a[key] !== value) {
+        return false
+      }
+    }
+  }
+
+  return Object.keys(a).length === definedBCount
+}
+
+const matchesOptionPrefix = (
+  variantOptions: Record<string, string>,
+  orderedOptions: HttpTypes.StoreProductOption[],
+  current: Record<string, string | undefined>,
+  upToIndex: number
+): boolean => {
+  for (let i = 0; i < upToIndex; i++) {
+    const optionId = orderedOptions[i].id
+    const selected = current[optionId]
+    if (selected !== undefined && variantOptions[optionId] !== selected) {
+      return false
+    }
+  }
+  return true
 }
 
 const getDefaultVariant = (product: HttpTypes.StoreProduct) =>
@@ -37,52 +84,145 @@ export default function ProductActions({
   product,
   disabled,
 }: ProductActionsProps) {
-  const router = useRouter()
-  const pathname = usePathname()
   // Preselected on the server so the form posts a valid variant without JavaScript.
   // The page is statically rendered, so `?v_id=` is applied after hydration.
   const [options, setOptions] = useState<Record<string, string | undefined>>(
-    () => optionsAsKeymap(getDefaultVariant(product)?.options ?? null) ?? {}
+    () => optionsAsKeymap(getDefaultVariant(product)?.options ?? null)
   )
   const [isUrlVariantApplied, setIsUrlVariantApplied] = useState(false)
   const [isAdding, setIsAdding] = useState(false)
   const countryCode = useParams().countryCode as string
 
+  const orderedOptions = useMemo(() => product.options ?? [], [product.options])
+
+  const variantsWithOptions = useMemo<NormalizedVariant[]>(
+    () =>
+      (product.variants ?? []).map((variant) => ({
+        variant,
+        options: optionsAsKeymap(variant.options),
+        inStock: isVariantInStock(variant),
+      })),
+    [product.variants]
+  )
+
   const selectedVariant = useMemo(() => {
-    if (!product.variants || product.variants.length === 0) {
-      return
+    if (variantsWithOptions.length === 0) {
+      return undefined
     }
 
-    return product.variants.find((v) => {
-      const variantOptions = optionsAsKeymap(v.options)
-      return isEqual(variantOptions, options)
-    })
-  }, [product.variants, options])
+    return variantsWithOptions.find((entry) =>
+      areOptionsEqual(entry.options, options)
+    )?.variant
+  }, [variantsWithOptions, options])
 
-  // update the options when a variant is selected
-  const setOptionValue = (optionId: string, value: string) => {
-    setOptions((prev) => ({
-      ...prev,
-      [optionId]: value,
-    }))
-  }
+  const isValidVariant = !!selectedVariant
 
-  //check if the selected options produce a valid variant
-  const isValidVariant = useMemo(() => {
-    return product.variants?.some((v) => {
-      const variantOptions = optionsAsKeymap(v.options)
-      return isEqual(variantOptions, options)
+  // Disable option values that have no variant matching preceding selections.
+  // Cascading from top to bottom guarantees every variant remains reachable.
+  const disabledValuesByOption = useMemo(() => {
+    const result: Record<string, Set<string>> = {}
+
+    orderedOptions.forEach((option, index) => {
+      const availableValues = new Set<string>()
+
+      for (const entry of variantsWithOptions) {
+        const value = entry.options[option.id]
+        if (
+          value !== undefined &&
+          matchesOptionPrefix(entry.options, orderedOptions, options, index)
+        ) {
+          availableValues.add(value)
+        }
+      }
+
+      const disabledValues = new Set<string>()
+      for (const optionValue of option.values ?? []) {
+        if (!availableValues.has(optionValue.value)) {
+          disabledValues.add(optionValue.value)
+        }
+      }
+
+      result[option.id] = disabledValues
     })
-  }, [product.variants, options])
+
+    return result
+  }, [orderedOptions, variantsWithOptions, options])
+
+  // Update the selected option; if the full combination doesn't exist, snap to the
+  // closest valid variant matching preceding options (preferring preserved choices and stock).
+  const setOptionValue = useCallback(
+    (optionId: string, value: string) => {
+      setOptions((prev) => {
+        const candidate: Record<string, string | undefined> = {
+          ...prev,
+          [optionId]: value,
+        }
+
+        if (
+          variantsWithOptions.some((entry) =>
+            areOptionsEqual(entry.options, candidate)
+          )
+        ) {
+          return candidate
+        }
+
+        const changedIndex = orderedOptions.findIndex(
+          (opt) => opt.id === optionId
+        )
+        const matchingEntries = variantsWithOptions.filter(
+          (entry) =>
+            entry.options[optionId] === value &&
+            (changedIndex < 0 ||
+              matchesOptionPrefix(
+                entry.options,
+                orderedOptions,
+                candidate,
+                changedIndex
+              ))
+        )
+
+        if (matchingEntries.length === 0) {
+          return candidate
+        }
+
+        let best = matchingEntries[0]
+        let bestScore = -1
+
+        for (const entry of matchingEntries) {
+          let score = entry.inStock ? 1 : 0
+          for (
+            let i = Math.max(changedIndex + 1, 0);
+            i < orderedOptions.length;
+            i++
+          ) {
+            const id = orderedOptions[i].id
+            if (prev[id] !== undefined && entry.options[id] === prev[id]) {
+              score += 2
+            }
+          }
+
+          if (score > bestScore) {
+            bestScore = score
+            best = entry
+          }
+        }
+
+        return best.options
+      })
+    },
+    [orderedOptions, variantsWithOptions]
+  )
 
   useEffect(() => {
     const variantId = new URLSearchParams(window.location.search).get("v_id")
-    const variant = product.variants?.find((v) => v.id === variantId)
-    if (variant) {
-      setOptions(optionsAsKeymap(variant.options) ?? {})
+    const entry = variantsWithOptions.find(
+      (item) => item.variant.id === variantId
+    )
+    if (entry) {
+      setOptions(entry.options)
     }
     setIsUrlVariantApplied(true)
-  }, [product.variants])
+  }, [variantsWithOptions])
 
   useEffect(() => {
     if (!isUrlVariantApplied) {
@@ -90,7 +230,7 @@ export default function ProductActions({
     }
 
     const params = new URLSearchParams(window.location.search)
-    const value = isValidVariant ? selectedVariant?.id : null
+    const value = selectedVariant?.id ?? null
 
     if (params.get("v_id") === value) {
       return
@@ -102,8 +242,12 @@ export default function ProductActions({
       params.delete("v_id")
     }
 
-    router.replace(pathname + "?" + params.toString())
-  }, [selectedVariant, isValidVariant, isUrlVariantApplied])
+    const query = params.toString()
+    const nextUrl = query
+      ? `${window.location.pathname}?${query}`
+      : window.location.pathname
+    window.history.replaceState(null, "", nextUrl)
+  }, [selectedVariant, isUrlVariantApplied])
 
   const inStock = useMemo(
     () => isVariantInStock(selectedVariant),
@@ -130,7 +274,7 @@ export default function ProductActions({
     setIsAdding(false)
   }
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = (event: SubmitEvent) => {
     event.preventDefault()
     handleAddToCart()
   }
@@ -157,9 +301,9 @@ export default function ProductActions({
           />
           <input type="hidden" name="quantity" value="1" />
           <div>
-            {(product.variants?.length ?? 0) > 1 && (
+            {variantsWithOptions.length > 1 && (
               <div className="flex flex-col gap-y-4">
-                {(product.options || []).map((option) => {
+                {orderedOptions.map((option) => {
                   return (
                     <div key={option.id}>
                       <OptionSelect
@@ -170,6 +314,7 @@ export default function ProductActions({
                         name={`options[${option.id}]`}
                         data-testid="product-options"
                         disabled={!!disabled || isAdding}
+                        disabledValues={disabledValuesByOption[option.id]}
                       />
                     </div>
                   )
@@ -221,6 +366,7 @@ export default function ProductActions({
           isAdding={isAdding}
           show={!inView}
           optionsDisabled={!!disabled || isAdding}
+          disabledValuesByOption={disabledValuesByOption}
         />
       </div>
     </>

@@ -93,7 +93,9 @@ export async function updateCart(data: HttpTypes.StoreUpdateCart) {
   const cartId = await getCartId()
 
   if (!cartId) {
-    throw new Error("سبد خریدی پیدا نشد؛ پیش از به‌روزرسانی، یک سبد خرید بسازید.")
+    throw new Error(
+      "سبد خریدی پیدا نشد؛ پیش از به‌روزرسانی، یک سبد خرید بسازید."
+    )
   }
 
   const headers = {
@@ -123,6 +125,7 @@ export async function addToCart({
   quantity: number
   countryCode: string
 }) {
+  throw new Error("Test add-to-cart failure")
   if (!variantId) {
     throw new Error("شناسه مدل محصول برای افزودن به سبد خرید وجود ندارد")
   }

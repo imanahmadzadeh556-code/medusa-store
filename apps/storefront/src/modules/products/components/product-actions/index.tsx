@@ -91,6 +91,7 @@ export default function ProductActions({
   )
   const [isUrlVariantApplied, setIsUrlVariantApplied] = useState(false)
   const [isAdding, setIsAdding] = useState(false)
+  const [error, setError] = useState<string | null>(null)
   const countryCode = useParams().countryCode as string
 
   const orderedOptions = useMemo(() => product.options ?? [], [product.options])
@@ -262,16 +263,20 @@ export default function ProductActions({
   const handleAddToCart = async () => {
     if (!selectedVariant?.id) return null
 
+    setError(null)
     setIsAdding(true)
-
-    await addToCart({
-      variantId: selectedVariant.id,
-      quantity: 1,
-      countryCode,
-    })
-    notifyCartUpdated()
-
-    setIsAdding(false)
+    try {
+      await addToCart({
+        variantId: selectedVariant.id,
+        quantity: 1,
+        countryCode,
+      })
+      notifyCartUpdated()
+    } catch {
+      setError("افزودن به سبد خرید ممکن نشد. لطفاً دوباره امتحان کنید.")
+    } finally {
+      setIsAdding(false)
+    }
   }
 
   const handleSubmit = (event: SubmitEvent) => {
@@ -355,6 +360,11 @@ export default function ProductActions({
               ? "ناموجود"
               : "افزودن به سبد خرید"}
           </Button>
+          {error && (
+            <p className="text-medium-regular text-rose-500" role="alert">
+              {error}
+            </p>
+          )}
         </form>
         <MobileActions
           product={product}
@@ -364,6 +374,7 @@ export default function ProductActions({
           inStock={inStock}
           handleAddToCart={handleAddToCart}
           isAdding={isAdding}
+          error={error}
           show={!inView}
           optionsDisabled={!!disabled || isAdding}
           disabledValuesByOption={disabledValuesByOption}

@@ -19,6 +19,7 @@ type MobileActionsProps = {
   inStock?: boolean
   handleAddToCart: () => void
   isAdding?: boolean
+  error?: string | null
   show: boolean
   optionsDisabled: boolean
   disabledValuesByOption: Record<string, ReadonlySet<string>>
@@ -32,6 +33,7 @@ const MobileActions: React.FC<MobileActionsProps> = ({
   inStock,
   handleAddToCart,
   isAdding,
+  error,
   show,
   optionsDisabled,
   disabledValuesByOption,
@@ -126,7 +128,7 @@ const MobileActions: React.FC<MobileActionsProps> = ({
               <Button
                 type="button"
                 onClick={handleAddToCart}
-                disabled={!inStock || !variant}
+                disabled={!inStock || !variant || isAdding}
                 className="w-full"
                 isLoading={isAdding}
                 data-testid="mobile-cart-button"
@@ -138,6 +140,11 @@ const MobileActions: React.FC<MobileActionsProps> = ({
                   : "افزودن به سبد خرید"}
               </Button>
             </div>
+            {error && (
+              <p className="w-full text-small-regular text-rose-500" role="alert">
+                {error}
+              </p>
+            )}
           </div>
         </Transition>
       </div>

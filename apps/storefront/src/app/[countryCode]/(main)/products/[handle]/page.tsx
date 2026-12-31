@@ -98,7 +98,7 @@ const ProductMetaTags = ({
       )}
       <meta
         property="product:availability"
-        content={variants.some(isVariantInStock) ? "in stock" : "out of stock"}
+        content={variants.some(isVariantInStock) ? "موجود" : "ناموجود"}
       />
     </>
   )

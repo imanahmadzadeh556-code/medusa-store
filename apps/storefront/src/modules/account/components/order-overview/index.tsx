@@ -29,13 +29,11 @@ const OrderOverview = ({ orders }: { orders: HttpTypes.StoreOrder[] }) => {
     >
       <h2 className="text-large-semi">موردی برای نمایش وجود ندارد</h2>
       <p className="text-base-regular">
-        You don&apos;t have any orders yet, let us change that {":)"}
+        هنوز سفارشی نداشتید. اولین خرید خود را انجام دهید:
       </p>
       <div className="mt-4">
         <LocalizedClientLink href="/" passHref>
-          <Button data-testid="continue-shopping-button">
-            ادامه خرید
-          </Button>
+          <Button data-testid="continue-shopping-button">ادامه خرید</Button>
         </LocalizedClientLink>
       </div>
     </div>

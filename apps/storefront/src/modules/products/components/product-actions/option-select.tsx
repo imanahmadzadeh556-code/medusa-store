@@ -21,7 +21,7 @@ const OptionSelect: React.FC<OptionSelectProps> = ({
   "data-testid": dataTestId,
   disabled,
 }) => {
-  const filteredOptions = (option.values ?? []).map((v) => v.value)
+  const optionValues = option.values ?? []
 
   return (
     <fieldset className="flex flex-col gap-y-3" disabled={disabled}>
@@ -30,8 +30,12 @@ const OptionSelect: React.FC<OptionSelectProps> = ({
         className="flex flex-wrap justify-between gap-2"
         data-testid={dataTestId}
       >
-        {filteredOptions.map((v) => {
-          const id = `${name}-${v}`.replace(/[^A-Za-z0-9_-]/g, "-")
+        {optionValues.map((optionValue, index) => {
+          const v = optionValue.value
+          const id = `${name}-${optionValue.id || index}`.replace(
+            /[^A-Za-z0-9_-]/g,
+            "-"
+          )
           return (
             <div key={v} className="flex-1">
               <input

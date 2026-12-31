@@ -16,10 +16,10 @@ const Overview = ({ customer, orders }: OverviewProps) => {
       <div className="hidden small:block">
         <div className="text-xl-semi flex justify-between items-center mb-4">
           <span data-testid="welcome-message" data-value={customer?.first_name}>
-            Hello {customer?.first_name}
+            سلام {customer?.first_name}
           </span>
           <span className="text-small-regular text-ui-fg-base">
-            Signed in as:{" "}
+            وارد شده با حساب:{" "}
             <span
               className="font-semibold"
               data-testid="customer-email"
@@ -86,13 +86,11 @@ const Overview = ({ customer, orders }: OverviewProps) => {
                         >
                           <Container className="bg-gray-50 flex justify-between items-center p-4">
                             <div className="grid grid-cols-3 grid-rows-2 text-small-regular gap-x-4 flex-1">
-                              <span className="font-semibold">تاریخ ثبت سفارش</span>
                               <span className="font-semibold">
-                                شماره سفارش
+                                تاریخ ثبت سفارش
                               </span>
-                              <span className="font-semibold">
-                                مبلغ کل
-                              </span>
+                              <span className="font-semibold">شماره سفارش</span>
+                              <span className="font-semibold">مبلغ کل</span>
                               <span data-testid="order-created-date">
                                 {new Date(order.created_at).toDateString()}
                               </span>
@@ -124,7 +122,9 @@ const Overview = ({ customer, orders }: OverviewProps) => {
                     )
                   })
                 ) : (
-                  <span data-testid="no-orders-message">هنوز سفارشی ثبت نکرده‌اید</span>
+                  <span data-testid="no-orders-message">
+                    هنوز سفارشی ثبت نکرده‌اید
+                  </span>
                 )}
               </ul>
             </div>
